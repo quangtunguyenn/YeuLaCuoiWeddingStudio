@@ -214,9 +214,10 @@ body {
 .btn-line::before {
   background: var(--ink);
 }
+/* !important: thắng màu chữ utility (vd. text-ink) gắn trên nút — nếu không chữ trùng màu nền khi hover */
 .btn-line:hover,
 .btn-line:focus-visible {
-  color: var(--ivory);
+  color: var(--ivory) !important;
   border-color: var(--ink);
 }
 .btn-gold {
