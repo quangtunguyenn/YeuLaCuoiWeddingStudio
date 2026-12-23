@@ -1,0 +1,718 @@
+@import "tailwindcss";
+
+/* Font tiêu đề: Noto Serif Display bản tĩnh (wdth 72 thường / 80 nghiêng, wght 300) tự host —
+   nhẹ hơn ~10 lần bản biến thiên đủ trục. Chỉ latin + vietnamese (đủ dấu tiếng Việt). */
+@font-face {
+  font-family: "YLC Serif";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("/fonts/serif-normal-vietnamese.woff2") format("woff2");
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: "YLC Serif";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("/fonts/serif-normal-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "YLC Serif";
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+  src: url("/fonts/serif-italic-vietnamese.woff2") format("woff2");
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: "YLC Serif";
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+  src: url("/fonts/serif-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ───────────────────────── Design tokens ───────────────────────── */
+:root {
+  --ivory: #fbf8f3;
+  --cream: #f4ede2;
+  --sand: #e7dccb;
+  --ink: #1e1c1a;
+  --ink-soft: #57504a;
+  --gold: #b08d4c;
+  --gold-deep: #7f612c;
+  --gold-light: #dcc28c;
+  --wine: #6d1f2c;
+  --line: rgba(30, 28, 26, 0.14);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  --header-h: 76px;
+  --font-serif: "YLC Serif";
+}
+
+@theme inline {
+  --color-ivory: var(--ivory);
+  --color-cream: var(--cream);
+  --color-sand: var(--sand);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+  --color-gold-light: var(--gold-light);
+  --color-wine: var(--wine);
+  --color-line: var(--line);
+  --font-display: var(--font-serif);
+  --font-sans: var(--font-body);
+  --font-script: var(--font-hand);
+  --ease-out: var(--ease-out);
+}
+
+/* ───────────────────────── Base ───────────────────────── */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) - 8px);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  /* số có cùng chiều rộng, tránh "nhảy" khi đếm số */
+  font-variant-numeric: lining-nums;
+  overflow-x: clip;
+}
+@media (min-width: 768px) {
+  body {
+    font-size: 16px;
+  }
+}
+
+::selection {
+  background: var(--gold-light);
+  color: var(--ink);
+}
+
+@layer components {
+/* Tiêu đề: serif condensed thanh mảnh, kiểu editorial */
+.font-display,
+.h-display {
+  font-family: var(--font-serif), "Times New Roman", serif;
+  font-variation-settings: "wdth" 72;
+  font-weight: 300;
+  letter-spacing: -0.012em;
+  line-height: 1.04;
+  /* dấu tiếng Việt không bị cắt khi line-height thấp */
+  padding-block: 0.04em;
+}
+.h-display em,
+.font-display em {
+  font-style: italic;
+  font-variation-settings: "wdth" 80;
+}
+
+.font-script {
+  font-family: var(--font-hand), cursive;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+
+.eyebrow {
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Khoảng đệm trên/dưới chung của section (mobile 56px → desktop 96px) */
+:root {
+  --sec-pad: clamp(3.5rem, 6.5vw, 6rem);
+}
+.section {
+  padding-block: var(--sec-pad);
+}
+.container-x {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4.5vw, 3.5rem);
+}
+
+/* Ảnh luôn phủ khung, mặc định giữ phần trên (đầu người) */
+.img-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Khung polaroid */
+.polaroid {
+  background: #fff;
+  padding: clamp(6px, 0.9vw, 12px) clamp(6px, 0.9vw, 12px) clamp(30px, 3.2vw, 48px);
+  box-shadow:
+    0 1px 2px rgba(30, 28, 26, 0.08),
+    0 24px 50px -18px rgba(30, 28, 26, 0.45);
+}
+
+/* Nút */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border-radius: 999px;
+  padding: 0.95rem 1.7rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    color 0.5s var(--ease-out),
+    border-color 0.5s var(--ease-out),
+    transform 0.5s var(--ease-out);
+  white-space: nowrap;
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  transform: translateY(101%);
+  transition: transform 0.55s var(--ease-out);
+}
+.btn:hover::before,
+.btn:focus-visible::before {
+  transform: translateY(0);
+}
+.btn-dark {
+  background: var(--ink);
+  color: var(--ivory);
+}
+.btn-dark::before {
+  background: var(--gold);
+}
+.btn-line {
+  border: 1px solid currentColor;
+}
+.btn-line::before {
+  background: var(--ink);
+}
+.btn-line:hover,
+.btn-line:focus-visible {
+  color: var(--ivory);
+  border-color: var(--ink);
+}
+.btn-gold {
+  background: var(--gold);
+  color: #fff;
+}
+.btn-gold::before {
+  background: var(--ink);
+}
+
+.link-u {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.5s var(--ease-out);
+}
+.link-u:hover,
+.link-u:focus-visible {
+  background-size: 100% 1px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* Nhiễu hạt nhẹ cho nền — cảm giác giấy in */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+}
+
+/* ───────────────────────── Motion ─────────────────────────
+   Chỉ ẩn phần tử khi JS chạy (html.js). Không có JS → nội dung hiện đầy đủ. */
+html.js [data-reveal] {
+  transition:
+    opacity 1.1s var(--ease-out),
+    transform 1.2s var(--ease-out),
+    clip-path 1.4s var(--ease-io),
+    filter 1.2s var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+html.js [data-reveal="up"]:not([data-in]) {
+  opacity: 0;
+  transform: translate3d(0, 48px, 0);
+}
+html.js [data-reveal="fade"]:not([data-in]) {
+  opacity: 0;
+}
+html.js [data-reveal="blur"]:not([data-in]) {
+  opacity: 0;
+  filter: blur(14px);
+  transform: scale(1.04);
+}
+html.js [data-reveal="left"]:not([data-in]) {
+  opacity: 0;
+  transform: translate3d(-60px, 0, 0);
+}
+html.js [data-reveal="right"]:not([data-in]) {
+  opacity: 0;
+  transform: translate3d(60px, 0, 0);
+}
+html.js [data-reveal="wipe"] {
+  clip-path: inset(0 0 0 0);
+}
+html.js [data-reveal="wipe"]:not([data-in]) {
+  clip-path: inset(100% 0 0 0);
+}
+html.js [data-reveal="wipe-x"]:not([data-in]) {
+  clip-path: inset(0 100% 0 0);
+}
+html.js [data-reveal="arch"] {
+  clip-path: inset(0 0 0 0 round 999px 999px 0 0);
+}
+html.js [data-reveal="arch"]:not([data-in]) {
+  clip-path: inset(40% 18% 0 18% round 999px 999px 0 0);
+  opacity: 0;
+}
+/* ảnh bên trong khung wipe: thu nhỏ dần khi hiện */
+html.js [data-reveal] .reveal-img {
+  transition: transform 1.8s var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+html.js [data-reveal]:not([data-in]) .reveal-img {
+  transform: scale(1.22);
+}
+
+/* Chữ trồi lên từng từ */
+.split-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  /* chừa chỗ cho dấu tiếng Việt và chữ nghiêng */
+  padding: 0.12em 0.04em 0.1em;
+  margin: -0.12em -0.04em -0.1em;
+}
+.split-word > span {
+  display: inline-block;
+  transition: transform 1.1s var(--ease-out);
+  transition-delay: calc(var(--delay, 0ms) + var(--i, 0) * 70ms);
+}
+html.js [data-split]:not([data-in]) .split-word > span {
+  transform: translate3d(0, 115%, 0) rotate(3deg);
+}
+
+/* Hero: hiện theo html[data-ready] (script nhỏ trong <head>) — không chờ JS ứng dụng hydrate,
+   nên trên điện thoại chậm chữ vẫn hiện đúng lúc rèm mở (LCP sớm). */
+html.js[data-ready] .hero-stage [data-reveal]:not([data-in]) {
+  opacity: 1;
+  transform: none;
+}
+html.js[data-ready] .hero-stage [data-split]:not([data-in]) .split-word > span {
+  transform: none;
+}
+/* đoạn mở đầu chỉ trượt lên, không ẩn: được vẽ ngay dưới rèm */
+html.js .hero-stage .hero-lead[data-reveal]:not([data-in]) {
+  opacity: 1;
+}
+
+/* Đường kẻ chạy ngang */
+html.js [data-line] {
+  transform-origin: left;
+  transition: transform 1.4s var(--ease-io);
+  transition-delay: var(--d, 0ms);
+}
+html.js [data-line]:not([data-in]) {
+  transform: scaleX(0);
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin-slow {
+  animation: spin-slow 22s linear infinite;
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes scroll-cue {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+.scroll-cue {
+  animation: scroll-cue 2.4s var(--ease-io) infinite;
+}
+
+/* Hero: ảnh nền thu nhỏ dần khi tải xong */
+@keyframes hero-in {
+  from {
+    transform: scale(1.18);
+  }
+  to {
+    transform: scale(1.04);
+  }
+}
+html.js[data-ready] .hero-bg {
+  animation: hero-in 2.6s var(--ease-out) both;
+}
+html.js:not([data-ready]) .hero-stage > *:not(.hero-lead) {
+  opacity: 0;
+}
+@keyframes drop-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -60px, 0) rotate(var(--r0, 0deg)) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+html.js[data-ready] .drop-in {
+  animation: drop-in 1.5s var(--ease-out) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* Preloader — hai cánh rèm cưới tách sang hai bên */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  transition: visibility 0s linear 1.7s;
+}
+.curtain {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background:
+    repeating-linear-gradient(90deg, rgba(176, 141, 76, 0) 0 46px, rgba(176, 141, 76, 0.07) 60px, rgba(176, 141, 76, 0) 78px),
+    linear-gradient(180deg, #f8f3ea, #efe5d5);
+  transition: transform 1.45s cubic-bezier(0.76, 0, 0.24, 1) 0.25s;
+}
+.curtain-l {
+  left: 0;
+  box-shadow: inset -40px 0 60px -40px rgba(120, 90, 40, 0.25);
+}
+.curtain-r {
+  right: 0;
+  box-shadow: inset 40px 0 60px -40px rgba(120, 90, 40, 0.25);
+}
+.preloader-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition:
+    opacity 0.5s ease,
+    transform 0.7s var(--ease-out);
+}
+html:not(.js) .preloader,
+html[data-ready] .preloader {
+  visibility: hidden;
+  pointer-events: none;
+}
+html[data-ready] .curtain-l {
+  transform: translate3d(-101%, 0, 0);
+}
+html[data-ready] .curtain-r {
+  transform: translate3d(101%, 0, 0);
+}
+html[data-ready] .preloader-inner {
+  opacity: 0;
+  transform: translate3d(0, -24px, 0) scale(0.96);
+}
+html:not(.js) .curtain {
+  display: none;
+}
+@keyframes ring-draw {
+  from {
+    opacity: 0;
+    transform: scale(0.7) rotate(-12deg);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+.preloader-mark {
+  animation: ring-draw 0.9s var(--ease-out) both;
+}
+.preloader-bar {
+  transform-origin: left;
+  animation: grow-x 0.95s var(--ease-io) both;
+}
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Thanh tiến trình cuộn */
+.page-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 55;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold-light), var(--gold));
+  transform-origin: left;
+  transform: scaleX(var(--page-p, 0));
+  pointer-events: none;
+}
+
+/* Nhãn bám con trỏ */
+.cursor-label {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 65;
+  pointer-events: none;
+  will-change: transform;
+}
+.cursor-label span {
+  position: absolute;
+  left: -44px;
+  top: -44px;
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  border-radius: 999px;
+  background: rgba(30, 28, 26, 0.82);
+  backdrop-filter: blur(6px);
+  color: var(--ivory);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transform: scale(0);
+  transition: transform 0.45s var(--ease-out);
+}
+.cursor-label[data-on] span {
+  transform: scale(1);
+}
+
+/* Thẻ nghiêng 3D + vệt sáng */
+[data-tilt] {
+  transition: transform 0.6s var(--ease-out);
+  will-change: transform;
+}
+[data-tilt-on] {
+  transition: transform 0.15s linear;
+}
+.tilt-glare {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.28), transparent 55%);
+  transition: opacity 0.5s ease;
+  mix-blend-mode: soft-light;
+}
+[data-tilt-on] .tilt-glare {
+  opacity: 1;
+}
+
+/* Nút nam châm */
+[data-magnetic] {
+  transition:
+    transform 0.6s var(--ease-out),
+    color 0.5s var(--ease-out),
+    border-color 0.5s var(--ease-out);
+}
+[data-mag-on] {
+  transition:
+    transform 0.2s linear,
+    color 0.5s var(--ease-out),
+    border-color 0.5s var(--ease-out);
+}
+
+/* Đổi ngôn ngữ: mờ nhẹ */
+.lang-fade {
+  transition: opacity 0.22s ease;
+}
+html[data-lang-switching] .lang-fade {
+  opacity: 0.25;
+}
+
+/* Thanh cuộn ngang mảnh (mobile) */
+.scroll-x {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.scroll-x::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hiệu ứng luôn chạy, kể cả khi trình duyệt bật "giảm chuyển động" (yêu cầu của khách). */
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 40px, 0);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fab-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.7);
+  }
+}
+
+/* Dải ảnh chi tiết chạy vô tận (danh sách nhân đôi, trượt -50%) */
+@keyframes reel {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.reel {
+  animation: reel 70s linear infinite;
+}
+.reel-wrap:hover .reel {
+  animation-play-state: paused;
+}
+.reel-wrap {
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+/* Album xếp chồng: 3 tấm polaroid, hai tấm sau xoè ra khi hover */
+.stack-a,
+.stack-b,
+.stack-c {
+  transition: transform 0.9s var(--ease-out);
+}
+.stack-a {
+  transform: rotate(var(--ra, -1.5deg));
+}
+.stack-b {
+  transform: translate3d(-5%, -2%, 0) rotate(var(--rb, -6deg));
+}
+.stack-c {
+  transform: translate3d(5%, -1%, 0) rotate(var(--rc, 5deg));
+}
+.stack-card:hover .stack-a,
+.stack-card:focus-visible .stack-a {
+  transform: translate3d(0, -3%, 0) rotate(0deg);
+}
+.stack-card:hover .stack-b,
+.stack-card:focus-visible .stack-b {
+  transform: translate3d(-17%, -5%, 0) rotate(-11deg);
+}
+.stack-card:hover .stack-c,
+.stack-card:focus-visible .stack-c {
+  transform: translate3d(17%, -3%, 0) rotate(10deg);
+}
+
+/* Section ghim đã xem hết: thu gọn còn 1 màn hình, giữ trạng thái cuối (MotionRoot gắn data-done) */
+[data-pin][data-done] {
+  height: 100dvh !important;
+}
+
+/* Hiệu năng: section dưới màn đầu chỉ được dựng (style/layout/paint) khi sắp vào khung nhìn.
+   "auto" ghi nhớ kích thước thật sau lần dựng đầu. html.cv-off (gắn khi bấm link neo) tắt cơ chế này
+   để vị trí cuộn tới section được tính đúng. */
+html:not(.cv-off) main > section:not(:first-child),
+html:not(.cv-off) body footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
+/* Điện thoại: giữ intro (rèm + hero) và các hiệu ứng cuộn chính (Khoảnh khắc, Concept, Vì sao chọn);
+   các khối khác hiện ngay — bỏ hiệu ứng xuất hiện không cần thiết và vòng lặp trang trí. */
+@media (max-width: 767px) {
+  html.js main > section:not(:first-child):not(.keep-fx) [data-reveal]:not([data-in]),
+  html.js footer [data-reveal]:not([data-in]) {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    clip-path: none;
+  }
+  html.js main > section:not(:first-child):not(.keep-fx) [data-reveal="arch"]:not([data-in]) {
+    clip-path: inset(0 0 0 0 round 999px 999px 0 0);
+  }
+  html.js main > section:not(:first-child):not(.keep-fx) [data-reveal]:not([data-in]) .reveal-img {
+    transform: none;
+  }
+  html.js main > section:not(:first-child):not(.keep-fx) [data-split]:not([data-in]) .split-word > span {
+    transform: none;
+  }
+  html.js main > section:not(:first-child):not(.keep-fx) [data-line]:not([data-in]) {
+    transform: none;
+  }
+  main > section:not(:first-child):not(.keep-fx) [data-reveal],
+  main > section:not(:first-child):not(.keep-fx) [data-reveal] .reveal-img,
+  main > section:not(:first-child):not(.keep-fx) .split-word > span,
+  main > section:not(:first-child):not(.keep-fx) [data-line],
+  .stack-card {
+    transition: none !important;
+    animation: none !important;
+  }
+  .mobile-still {
+    animation: none !important;
+  }
+}
+/* Không có Lenis (thiết bị cảm ứng): link neo cuộn mượt bằng trình duyệt */
+@media (hover: none), (pointer: coarse) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
